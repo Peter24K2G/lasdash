@@ -1,0 +1,13 @@
+{
+  "n_las_files": 1223,
+  "n_wells": 162,
+  "files_with_pressure": 14,
+  "wells_with_pressure": 8,
+  "wells_with_gr": 81,
+  "wells_with_resistivity": 84,
+  "wells_with_sonic": 57,
+  "wells_with_density": 63,
+  "wells_with_neutron": 47,
+  "wells_with_caliper": 74,
+  "representative_headers_scanned": 162
+}

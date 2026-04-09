@@ -1,0 +1,22 @@
+PROYECTO MEGIA - METADATOS DE COMPILACION GEOFISICA
+
+Fuente institucional reportada por el solicitante:
+https://sites.google.com/unal.edu.co/proyecto-megia/inicio
+
+Marco de referencia:
+CONTRATO RC No. FP44842-157-2018
+PROYECTO MEGIA
+PRODUCTO 01: HOJA DE RUTA PARA LA EAE
+Grupos de investigacion: IDEA / HYDS
+
+Compilacion tecnica realizada sobre inventario LAS local (VMM):
+- n_las_files: 1223
+- n_wells: 162
+- files_with_pressure: 14
+- wells_with_pressure: 8
+
+Activos incluidos:
+- Documento TeX cientifico principal.
+- Figuras PNG derivadas de estadistica geofisica.
+- Tablas CSV de trazabilidad y cobertura.
+- Script reproducible de generacion en Python (Anaconda base).

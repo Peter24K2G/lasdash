@@ -1,0 +1,82 @@
+# ─── Curve-type classification ──────────────────────────────────────
+# Each key is a canonical curve *family*.  Values list known mnemonics
+# (case-insensitive match) and unit patterns used to auto-classify.
+
+gamma_ray:
+  mnemonics: [GR, SGR, CGR, GRD, GRS, ECGR, HSGR, GR_EDTC]
+  units: [GAPI, gAPI, api]
+
+caliper:
+  mnemonics: [CALI, CALS, CAL, HCAL, BS, DCAL, C1, C2]
+  units: [IN, in, MM, mm, CM, cm]
+
+spontaneous_potential:
+  mnemonics: [SP, SSP]
+  units: [MV, mV, mV]
+
+resistivity:
+  mnemonics: [ILD, ILM, LLD, LLS, MSFL, SFL, AT10, AT20, AT30, AT60, AT90,
+              AHT10, AHT20, AHT30, AHT60, AHT90, RT, RXO, RD, RS, RM, RLA1,
+              RLA2, RLA3, RLA4, RLA5, HDRS, HMRS, RES, RESD, RESM]
+  units: [OHMM, ohmm, OHM.M, ohm.m, Ohm-m]
+
+sonic:
+  mnemonics: [DT, DTC, DTS, DTCO, DTSM, DT4P, DT4S, AC, DTLN, DTBC, MDT, ITTT]
+  units: [US/F, us/ft, US/FT, us/f, µs/ft, USPF, uspf, US/FT., us]
+
+density:
+  mnemonics: [RHOB, RHOZ, ZDEN, DEN, DRHO]
+  units: [G/C3, g/cc, G/CC, g/cm3, KG/M3]
+
+neutron:
+  mnemonics: [NPHI, TNPH, NPOR, HNPO, CNCF, BPHI, NPRL, ENPH]
+  units: [V/V, PU, pu, '%', FRAC, frac, DEC]
+
+photoelectric:
+  mnemonics: [PE, PEF, PEFZ]
+  units: [B/E, b/e, BARN]
+
+bit_size:
+  mnemonics: [BIT, BS]
+  units: [IN, in, MM, mm]
+
+tension:
+  mnemonics: [TENS, TEN, ETIM]
+  units: [LBF, lbf, KLB, N, KN]
+
+# ─── Depth axes ─────────────────────────────────────────────────────
+depth_md:
+  mnemonics: [DEPT, DEPTH, DMEA, MD]
+  units: [F, FT, ft, M, m]
+
+depth_tvd:
+  mnemonics: [TVD, TVDSS, TVDKB, TVDF]
+  units: [F, FT, ft, M, m]
+
+# ─── Pressure-related (unit-based matching is primary) ──────────────
+pressure:
+  mnemonics: [FPRE, PRES, MPRS, PPRS, MFFP, FFPG, CHKP, HPP, HPPP, OBP,
+              PP, PPFG, EMW, ECD, FP, FORM_PRES, HYDR_PRES, HYDROSTATIC,
+              PRESSURE, RFT, MDT, RDT, BOPD, FPG]
+  units: [PSI, psi, PSIA, psia, KPA, kPa, BAR, bar, MPA, MPa,
+          PPG, ppg, PSI/FT, psi/ft, KPA/M, kPa/m]
+  # NOTE: G/CC and SG removed – they overlap with density family (RHOB).
+  # Classification should PREFER unit match over mnemonic match,
+  # because "PRES" sometimes means caliper spring compression (%).
+
+# ─── Other / less common ────────────────────────────────────────────
+porosity:
+  mnemonics: [PHIT, PHIE, PHID, PHIN, DPHI, SPHI]
+  units: [V/V, PU, '%', FRAC, DEC]
+
+water_saturation:
+  mnemonics: [SW, SWT, SWE, SXO]
+  units: [V/V, FRAC, '%', DEC]
+
+temperature:
+  mnemonics: [TEMP, BHT, WTEP, TEFP]
+  units: [DEGF, degF, DEGC, degC, F, C]
+
+cement_bond:
+  mnemonics: [CBL, CBLA, VDL, VDLA, BOND, CBIL, USIT, CBT, CBLF]
+  units: [MV, mV, DB, dB, US, us, '%']

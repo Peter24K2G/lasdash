@@ -1,0 +1,298 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=teal!50!black,
+  urlcolor=magenta!50!black,
+  pdftitle={Informacion Geofisica Usada - Proyecto MEGIA},
+  pdfauthor={Equipo Tecnico LASDash / MEGIA}
+}
+
+\title{G-DAT-CRUD: Informacion Geofisica Usada\\
+\large Compilacion cientifica de datos LAS para integracion geologica 3D}
+\author{Proyecto MEGIA\\
+CONTRATO RC No. FP44842-157-2018\\
+PRODUCTO 01: Hoja de Ruta para la EAE}
+\date{Marzo 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\chapter{Contexto Tecnico y Alcance}
+
+\section{Marco institucional}
+La informacion geofisica compilada en este documento fue consolidada en el contexto del \textbf{Proyecto MEGIA}, bajo el \textbf{CONTRATO RC No. FP44842-157-2018}, asociado al \textbf{PRODUCTO 01: Hoja de Ruta para la EAE}. Este producto se vincula con los grupos de investigacion \textbf{IDEA} (Instituto de Estudios Ambientales) e \textbf{HYDS} (Hidrodinamica de Sistemas Naturales), en linea con la informacion institucional disponible en \url{https://sites.google.com/unal.edu.co/proyecto-megia/inicio}.
+
+\section{Objetivo del compilado geofisico}
+El objetivo principal es consolidar y describir, con criterios cientificos y reproducibles, la informacion geofisica disponible en archivos LAS para:
+\begin{enumerate}[label=\arabic*.]
+  \item caracterizar cobertura de curvas geofisicas por pozo y por archivo,
+  \item identificar disponibilidad de variables de presion y elevaciones de referencia,
+  \item estandarizar mnemotecnias de mesa rotaria y nivel de terreno,
+  \item soportar la exportacion hacia flujos de modelamiento geologico 3D (OpenDTect).
+\end{enumerate}
+
+\section{Universo de datos analizado}
+La compilacion se realizo sobre un inventario de \textbf{1223 archivos LAS} correspondientes a \textbf{162 pozos} del conjunto VMM. El resumen cuantitativo base fue generado por procesamiento reproducible en Python (entorno \texttt{Anaconda base}).
+
+\begin{table}[H]
+\centering
+\caption{Resumen cuantitativo del inventario geofisico procesado}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Indicador & Valor \\
+\midrule
+Numero total de archivos LAS & 1223 \\
+Numero total de pozos & 162 \\
+Archivos con curvas de presion & 14 \\
+Pozos con curvas de presion & 8 \\
+Pozos con GR & 81 \\
+Pozos con resistividad & 84 \\
+Pozos con sonico & 57 \\
+Pozos con densidad & 63 \\
+Pozos con neutron & 47 \\
+Pozos con caliper & 74 \\
+Headers representativos escaneados para datums & 162 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Fundamento Geofisico de la Informacion Usada}
+
+\section{Tipos de datos geofisicos integrados}
+\subsection{Curvas petrofisicas y de litologia}
+Se integran curvas de \textit{Gamma Ray}, resistividad, sonico, densidad y neutron para soportar lectura estratigrafica, diagnostico de propiedades de roca y control de calidad de adquisicion \cite{MEGIA2026_metodologia_placeholder,Ellis2007_placeholder}.
+
+\subsection{Curvas mecanicas y operacionales}
+Se incluyen curvas de caliper, tamano de broca y, cuando existen, variables de cementacion y tension de cable. Estas variables aportan contexto de integridad de hueco y condiciones operativas de corrida \cite{Schlumberger1989_placeholder}.
+
+\subsection{Presion de formacion}
+Las curvas clasificadas como presion constituyen evidencia directa de estado de fluidos y son insumo de alto valor para interpretar dinamica de yacimiento e historia de deplecion/sobrepresion \cite{Eaton1975_placeholder,Bowers1995_placeholder}.
+
+\section{Sistema de mnemotecnias de elevacion y datums}
+\subsection{Mesa rotaria y nivel de terreno}
+Para compilacion geodetica se emplean mnemotecnias asociadas a elevaciones absolutas y referencias locales, destacando:
+\begin{itemize}
+  \item \textbf{Mesa rotaria / referencia superior}: EKB, KB, RT, EREF, EDF.
+  \item \textbf{Terreno}: GL, EGL.
+  \item \textbf{Datum permanente y offsets}: EPD, APD.
+  \item \textbf{Referencias textuales}: PDAT, LMF, DMF, DREF.
+\end{itemize}
+
+\subsection{Interpretacion estructural de datums}
+La coexistencia de mnemotecnias de elevacion con codigos de referencia textual (PDAT, LMF, DMF) implica que una parte relevante del proceso de normalizacion es semantica, no solo numerica. Por ello, la compilacion considera tanto campos numericos como descriptores de referencia de medicion \cite{MEGIA2026_datum_placeholder}.
+
+\chapter{Metodologia de Compilacion y Control de Calidad}
+
+\section{Flujo de trabajo reproducible}
+\subsection{Etapa 1: Inventario y normalizacion}
+Se construye inventario por archivo (path, pozo, profundidad, familias, presion) y cobertura por pozo.
+
+\subsection{Etapa 2: Muestreo representativo de headers}
+Se selecciona un header representativo por pozo (archivo de mayor numero de curvas) para cuantificar frecuencia de mnemotecnias datum.
+
+\subsection{Etapa 3: Generacion de productos}
+Se generan tablas y figuras para documentacion tecnica y trazabilidad.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=8mm and 11mm,
+  box/.style={draw, rounded corners, align=center, minimum height=10mm, minimum width=35mm, fill=blue!6},
+  arrow/.style={-Latex, thick}
+]
+\node[box] (a) {Inventario LAS\\(1223 archivos)};
+\node[box, right=of a] (b) {Clasificacion\\de familias};
+\node[box, right=of b] (c) {Agregacion\\por pozo};
+\node[box, below=of b] (d) {Extraccion de\\mnemotecnias datum};
+\node[box, right=of d] (e) {Tablas CSV +\\Figuras PNG};
+\draw[arrow] (a) -- (b);
+\draw[arrow] (b) -- (c);
+\draw[arrow] (b) -- (d);
+\draw[arrow] (d) -- (e);
+\draw[arrow] (c) -- (e);
+\end{tikzpicture}
+\caption{Flujo metodologico para compilacion geofisica (G-DAT-CRUD).}
+\end{figure}
+
+\section{Criterios de calidad de informacion}
+\subsection{Completitud}
+Se cuantifica la disponibilidad por pozo de familias geofisicas clave y variables datum.
+
+\subsection{Consistencia semantica}
+Se valida coherencia entre pares \{EPD, APD\}, \{PDAT, LMF\}, y mnemotecnias equivalentes de elevacion para reducir ambiguedad en integracion 3D.
+
+\subsection{Trazabilidad}
+Cada valor compilado se preserva con su archivo de origen y mnemotecnia original, permitiendo auditoria tecnica posterior.
+
+\chapter{Resultados de la Compilacion Geofisica}
+
+\section{Cobertura de familias geofisicas}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_01_familias_curvas.png}
+\caption{Distribución de familias geofísicas en el inventario LAS con sistema de colores categórico por tipo de medición física. Las barras incluyen frecuencia absoluta y porcentaje sobre el total de 1223 archivos. Se excluye la categoría ``unknown'' para claridad. Las familias predominantes son depth\_md (1241), caliper (617), gamma\_ray (568) y sp (471). DPI 300, anotaciones duales.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_02_cobertura_por_pozo.png}
+\caption{Cobertura de mediciones geofísicas por pozo (n=162 pozos) con nomenclatura técnica expandida. Etiquetas incluyen mnemónicos estándar SPE/SPWLA: GR (rayos gamma), ILD/LLD (resistividad), DT/SONIC (sónico), RHOB (densidad), NPHI (neutrón), CALI (calibre), PRES (presión). Línea de referencia roja indica 50\% de cobertura. Los logs más comunes son resistividad (84 pozos, 51.9\%) y GR (81 pozos, 50\%). DPI 300, colores por categoría de medición.}
+\end{figure}
+
+\section{Profundidad y distribucion del dataset}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_03_distribucion_profundidad_stop.png}
+\caption{Distribución estadística de profundidad final STOP (m MD) en archivos LAS. Histograma con gradiente de color (colormap YlOrRd) superpuesto con líneas de referencia: mediana (roja discontinua), media $\pm$ desviación estándar (violeta punteada), y rango intercuartil IQR sombreado. Cuadro flotante incluye estadísticas descriptivas (n, mín, máx). Permite identificar rangos típicos de perforación y detectar outliers. DPI 300, 45 bins.}
+\end{figure}
+
+\section{Mnemotecnias datum/elevacion y presion}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_04_mnemonicas_datum.png}
+\caption{Frecuencia de mnemónicos de datum vertical en headers representativos (n=162 pozos únicos) con categorización geodésica técnica por colores: rojo para Kelly Bushing (KB/EKB/RT/EREF/EDF), verde para Ground Level (GL/EGL/GRND/GELEV), azul para datums subsea y permanentes (EPD/APD/TVDS/PDAT/LMF/DMF). Leyenda técnica explica cada categoría. Los datums más frecuentes son PDAT (89 pozos, 54.9\%), LMF (75, 46.3\%), y EPD (69, 42.6\%). DPI 300, anotaciones duales.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_05_disponibilidad_presion.png}
+\caption{Disponibilidad de curvas de presión por pozo (n=162) en diseño dual: pie chart con explosión del sector de interés (izquierda) y barras cuantitativas (derecha). Cobertura actual: 8 pozos con presión (4.9\%), 154 sin presión (95.1\%). Nota técnica al pie explica importancia de registros RFT/MDT/DST para caracterización de yacimientos y análisis PVT. Colores profesionales (violeta/gris), anotaciones duales. DPI 300.}
+\end{figure}
+
+\section{Mnemotecnias datum predominantes}
+\begin{table}[H]
+\centering
+\caption{Mnemotecnias de datum mas frecuentes (headers representativos)}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Mnemotecnia & Ocurrencias \\
+\midrule
+PDAT & 89 \\
+LMF & 75 \\
+EPD & 69 \\
+APD & 66 \\
+DMF & 64 \\
+EDF & 53 \\
+EKB & 41 \\
+GL & 41 \\
+RT & 29 \\
+EGL & 29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Integracion para Modelamiento Geologico 3D}
+
+\section{Racional geodetico para OpenDTect}
+La integracion 3D requiere consistencia vertical entre referencias de profundidad y elevacion. Por ello, la compilacion prioriza:
+\begin{enumerate}[label=\alph*)]
+  \item normalizacion de elevaciones de mesa rotaria (KB/RT/EKB),
+  \item identificacion de nivel de terreno (GL/EGL),
+  \item preservacion de datums textuales (PDAT/LMF/DMF),
+  \item asociacion de coordenadas por pozo y archivo.
+\end{enumerate}
+
+\section{Esquema conceptual de referencia vertical}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  scale=0.95,
+  line/.style={thick},
+  note/.style={font=\small}
+]
+\draw[line] (-0.5,0) -- (8.2,0);
+\node[note, left] at (-0.5,0) {MSL};
+
+\draw[line, blue] (0,1.8) -- (7.7,1.8);
+\node[note, left, blue] at (0,1.8) {GL / EGL};
+
+\draw[line, red] (0,2.6) -- (7.7,2.6);
+\node[note, left, red] at (0,2.6) {KB / RT / EKB};
+
+\draw[thick, ->] (6.5,2.6) -- (6.5,-1.2);
+\node[note, right] at (6.5,1.0) {Referencia de profundidad};
+
+\draw[dashed] (2.3,1.8) -- (2.3,2.6);
+\node[note] at (2.3,2.3) {APD};
+
+\draw[dashed] (1.2,0) -- (1.2,1.8);
+\node[note] at (1.2,0.9) {EPD};
+
+\node[note] at (4.0,3.1) {Relaciones clave: $KB \approx EPD + APD$ (segun header)};
+\end{tikzpicture}
+\caption{Esquema conceptual de datums verticales para integracion 3D.}
+\end{figure}
+
+\section{Limitaciones tecnicas identificadas}
+\begin{itemize}
+  \item Heterogeneidad historica de mnemotecnias entre companias y epocas.
+  \item Pozos sin curvas de presion directa.
+  \item Archivos con cobertura parcial de familias petrofisicas.
+  \item Necesidad de reglas de priorizacion para referencias verticales en presencia de conflicto.
+\end{itemize}
+
+\chapter{Discusion Tecnica}
+
+\section{Implicaciones para la interpretacion geofisica}
+La cobertura desigual de curvas (e.g., sonico/neutron no universales) condiciona el grado de inferencia petrofisica alcanzable por pozo. En contraste, la presencia robusta de resistividad y GR en parte del inventario mejora la continuidad interpretativa en unidades estratigraficas principales \cite{Asquith2004_placeholder}.
+
+\section{Implicaciones para modelamiento estructural 3D}
+Desde la perspectiva de georreferenciacion vertical, la alta frecuencia de PDAT/LMF/EPD/APD es una fortaleza, porque permite reconciliar sistemas de referencia y definir elevaciones de cabecera con trazabilidad documental. Esto reduce incertidumbre en amarres pozo-superficie durante cargue en OpenDTect \cite{OpenDTectManual_placeholder}.
+
+\chapter{Conclusiones y Recomendaciones}
+
+\section{Conclusiones}
+\begin{enumerate}[label=\arabic*.]
+  \item Se consolidaron 1223 archivos LAS de 162 pozos con trazabilidad de cobertura geofisica.
+  \item La arquitectura de mnemotecnias datum muestra dominancia de PDAT, LMF, EPD y APD.
+  \item La compilacion permite estructurar flujos de integracion 3D con base en referencias verticales explicitamente documentadas.
+  \item El set de curvas de presion directa es limitado y debe considerarse como control de alta calidad, no como cobertura masiva.
+\end{enumerate}
+
+\section{Recomendaciones operativas}
+\begin{itemize}
+  \item Definir una jerarquia formal de referencia vertical para ingest en OpenDTect.
+  \item Mantener un diccionario vivo de mnemotecnias equivalentes por proveedor de datos.
+  \item Vincular la compilacion geofisica con control estratigrafico y validacion geologica regional.
+\end{itemize}
+
+\chapter*{Referencias (Placeholders)}
+\addcontentsline{toc}{chapter}{Referencias (Placeholders)}
+\begin{itemize}
+  \item \textbf{[MEGIA2018\_contract\_placeholder]} Proyecto MEGIA. Contrato RC No. FP44842-157-2018. Documento contractual y anexos tecnicos.
+  \item \textbf{[MEGIA\_EAE\_Producto01\_placeholder]} Hoja de Ruta para la EAE. Producto 01.
+  \item \textbf{[IDEA\_HYDS\_framework\_placeholder]} Lineamientos metodologicos de investigacion aplicada en sistemas naturales.
+  \item \textbf{[Ellis2007\_placeholder]} Ellis, D.V., Singer, J.M. Well Logging for Earth Scientists.
+  \item \textbf{[Schlumberger1989\_placeholder]} Schlumberger Log Interpretation Principles/Applications.
+  \item \textbf{[Eaton1975\_placeholder]} Eaton, B. Pressure prediction methods from logs.
+  \item \textbf{[Bowers1995\_placeholder]} Bowers, G.L. Pore pressure estimation from velocity data.
+  \item \textbf{[Asquith2004\_placeholder]} Basic Well Log Analysis for geologic interpretation.
+  \item \textbf{[OpenDTectManual\_placeholder]} OpenDTect User Documentation (well import and coordinate handling).
+\end{itemize}
+
+\end{document}

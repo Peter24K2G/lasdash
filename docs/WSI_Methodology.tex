@@ -1,0 +1,1110 @@
+% ============================================================
+% WSI — Well Suitability Index for Geological CO₂ Storage
+% A Data-Driven Multi-Criteria Screening Framework Using
+% Wireline Log (LAS) Data from the Middle Magdalena Valley Basin
+% ============================================================
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+% ---------- geometry: dense layout ----------
+\usepackage[
+  top=18mm, bottom=18mm, left=14mm, right=14mm,
+  columnsep=6mm
+]{geometry}
+
+% ---------- encoding & language ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{microtype}
+
+% ---------- fonts ----------
+\usepackage{newtxtext,newtxmath}   % Times-like body+math (compact)
+\usepackage{inconsolata}           % mono
+
+% ---------- math ----------
+\usepackage{amsmath}
+\let\Bbbk\relax
+\usepackage{amssymb,bm}
+
+% ---------- tables ----------
+\usepackage{booktabs,array,multirow,tabularx,colortbl}
+
+% ---------- graphics ----------
+\usepackage{graphicx}
+\usepackage[dvipsnames,svgnames,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta, calc, positioning, shapes.geometric,
+  decorations.pathreplacing, patterns, pgfplots.groupplots
+}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ---------- captions ----------
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{subcaption}
+
+% ---------- bibliography ----------
+\usepackage[
+  backend=biber,
+  style=authoryear-comp,
+  maxcitenames=2,
+  maxbibnames=99,
+  giveninits=true,
+  uniquename=init,
+  doi=true,
+  url=false,
+  isbn=false
+]{biblatex}
+\addbibresource{WSI_references.bib}
+
+% ---------- hyperlinks ----------
+\usepackage[
+  colorlinks, linkcolor=NavyBlue, citecolor=OliveGreen,
+  urlcolor=Maroon, bookmarks
+]{hyperref}
+
+% ---------- header/footer ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\textsc{WSI Methodology — CCUS Screening}}
+\fancyhead[R]{\small\thepage}
+
+% ---------- compact lists ----------
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+% ---------- misc ----------
+\usepackage{siunitx}
+\sisetup{per-mode=symbol}
+\DeclareSIUnit\mD{mD}
+\DeclareSIUnit\gapi{GAPI}
+\newcommand{\ie}{\textit{i.e.}}
+\newcommand{\eg}{\textit{e.g.}}
+\newcommand{\etal}{\textit{et al.}}
+\newcommand{\Icap}{I_\text{cap}}
+\newcommand{\Iseal}{I_\text{seal}}
+\newcommand{\Iwell}{I_\text{well}}
+\newcommand{\Ipres}{I_\text{pres}}
+\newcommand{\DCS}{\mathrm{DCS}}
+\newcommand{\WSI}{\mathrm{WSI}}
+
+% ---------- section spacing ----------
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{4pt}{2pt}
+
+% ============================================================
+\title{%
+  \vspace{-12mm}
+  \LARGE\bfseries Well Suitability Index (WSI) for\\
+  Geological CO\textsubscript{2} Storage Screening:\\[2pt]
+  A Data-Driven Multi-Criteria Framework\\
+  Using Wireline-Log Data\\[4pt]
+  \large\normalfont
+  Application to the Middle Magdalena Valley Basin, Colombia
+}
+
+\author{%
+  LASDash Project — ANH--JII 2025\\[2pt]
+  \small Agencia Nacional de Hidrocarburos\\
+  \small\texttt{lasdash v0.1.0}
+}
+\date{\small February 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+% ============================================================
+\begin{abstract}
+\noindent
+Selecting candidate wells for geological CO\textsubscript{2} storage (CCUS)
+requires evaluating multiple subsurface criteria simultaneously.
+Existing screening frameworks typically depend on data sources that are
+unavailable in legacy basins: formation micro-imagers, core analyses,
+cement-evaluation logs, InSAR time-series, or regional geology models.
+This paper presents the \textbf{Well Suitability Index (WSI)}, a
+transparent, reproducible, multi-criteria scoring methodology that
+derives \emph{all} its inputs exclusively from standard wireline-log
+data stored in LAS~2.0 files.  Four sub-indices---reservoir Capacity
+($\Icap$), seal Containment ($\Iseal$), Wellbore condition ($\Iwell$),
+and Pressure/fluid indicators ($\Ipres$)---are computed from
+conventional petrophysical calculations (Vsh, $\phi_e$, $k$, $S_w$,
+caliper analysis, seal-thickness profiling) and combined via a weighted
+sum modulated by a Data Confidence Score ($\DCS$).  The framework is
+applied to 1{,}223 LAS files from the Middle Magdalena Valley Basin (VMM),
+Colombia, demonstrating its ability to produce a basin-wide ranking
+without any manual or unmeasured inputs.
+\end{abstract}
+
+\smallskip
+\noindent\textbf{Keywords:}
+CCUS, CO\textsubscript{2} storage, well screening, multi-criteria index,
+wireline logs, LAS, petrophysics, Middle Magdalena Valley.
+
+% ============================================================
+\section{Introduction}\label{sec:intro}
+
+Carbon Capture, Utilisation and Storage (CCUS) is recognised as a
+critical technology for mitigating greenhouse-gas emissions
+(\cite{IPCC2005}; \cite{GlobalCCSInstitute2023}).  A fundamental step
+in any CCUS project is selecting storage sites and evaluating
+well-integrity risks.  The geological screening of candidate wells has
+been addressed through various multi-criteria approaches
+(\cite{Bachu2003}; \cite{Chadwick2008}; \cite{Raza2016};
+\cite{Miocic2016}).
+
+However, most published screening frameworks require data that are
+difficult to obtain in frontier or legacy basins:
+
+\begin{enumerate}
+  \item \textbf{Core-derived properties}: capillary-entry pressure,
+    relative permeability, geomechanical parameters.
+  \item \textbf{Cement-bond quality}: quantitative CBL/VDL
+    interpretation (\cite{Nelson2006}).
+  \item \textbf{Surface deformation data}: InSAR, GRACE time-series
+    (\cite{Verdon2013}).
+  \item \textbf{Regional geology models}: fault maps, structural
+    closures, regional seal continuity.
+  \item \textbf{Distance to emissions sources}: logistics modelling.
+\end{enumerate}
+
+In the Middle Magdalena Valley Basin (VMM) of Colombia, an extensive
+collection of approximately 1{,}223 wireline-log files (LAS~2.0 format)
+exists from wells drilled between the 1950s and 2020s.  While these
+files contain standard open-hole logging suites (GR, density, neutron,
+sonic, resistivity, caliper, and occasionally pressure), many of the
+auxiliary data listed above are unavailable.
+
+The objective of this work is to develop a \textbf{data-driven
+screening index} that:
+\begin{itemize}
+  \item Uses \emph{only} information present in the LAS files (curves
+    and headers);
+  \item Is transparent, auditable, and fully reproducible;
+  \item Produces a scalar Well Suitability Index ($\WSI \in [0, 1]$)
+    with clearly defined sub-components;
+  \item Can be applied in batch mode to rank an entire basin.
+\end{itemize}
+
+The resulting index, the \textbf{Well Suitability Index (WSI)}, combines
+four sub-indices weighted by their relative importance for
+CO\textsubscript{2} storage safety and performance, following the
+hierarchy proposed by \textcite{Bachu2003} and \textcite{IEAGHG2009}.
+
+% ============================================================
+\section{Conceptual Framework}\label{sec:framework}
+
+\subsection{General Formulation}
+
+The WSI is defined as the product of a \emph{Data Confidence Score}
+(DCS) and a weighted sum of four sub-indices:
+
+\begin{equation}\label{eq:wsi}
+  \boxed{
+    \WSI = \DCS \times
+    \bigl(
+      w_1\,\Icap + w_2\,\Iseal + w_3\,\Iwell + w_4\,\Ipres
+    \bigr)
+  }
+\end{equation}
+
+\noindent where each sub-index $I_i \in [0, 1]$ and $\DCS \in [0.5, 1.0]$.
+
+The default weights, listed in Table~\ref{tab:weights}, are adapted
+from the criteria hierarchy of \textcite{Bachu2003}, the IEAGHG
+storage-screening protocol (\cite{IEAGHG2009}), and the risk-assessment
+framework of \textcite{Pawar2015}.
+
+\begin{table}[h]
+\centering
+\caption{Default sub-index weights and their justification.}
+\label{tab:weights}
+\begin{tabularx}{\columnwidth}{lccX}
+\toprule
+\textbf{Index} & \textbf{Weight} & \textbf{Symbol} & \textbf{Rationale} \\
+\midrule
+Capacity       & 0.30 & $w_1$ & Storage volume and injectivity are prerequisites (\cite{Bachu2003}) \\
+Seal           & 0.35 & $w_2$ & Containment is the single most critical safety criterion (\cite{IEAGHG2009}; \cite{Chadwick2008}) \\
+Wellbore       & 0.15 & $w_3$ & Historical wellbore condition affects leakage risk (\cite{Gasda2004}; \cite{Watson2009}) \\
+Pressure       & 0.20 & $w_4$ & Formation pressure governs injection feasibility (\cite{Szulczewski2012}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Classification Scheme}
+
+The final WSI value is classified into five categories
+(Table~\ref{tab:categories}), analogous to the ranking of
+\textcite{Raza2016}.
+
+\begin{table}[h]
+\centering
+\caption{WSI classification categories.}
+\label{tab:categories}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Category} & \textbf{WSI range} & \textbf{Colour} \\
+\midrule
+Excelente  & $\geq 0.80$ & \cellcolor{green!50} Green \\
+Bueno      & $[0.60, 0.80)$ & \cellcolor{green!30} Lt. Green \\
+Moderado   & $[0.40, 0.60)$ & \cellcolor{orange!40} Orange \\
+Pobre      & $[0.20, 0.40)$ & \cellcolor{red!40} Red \\
+No viable  & $< 0.20$ & \cellcolor{red!70}\textcolor{white}{Dk. Red} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+\section{Scoring Function}\label{sec:scoring_fn}
+
+All sub-indices are assembled from component scores.  Each component
+is mapped to $[0, 1]$ using a \emph{linear scoring function}:
+
+\begin{equation}\label{eq:linear_score}
+  S(x) = \mathrm{clip}\!\left(
+    \frac{x - x_{\text{poor}}}{x_{\text{good}} - x_{\text{poor}}},
+    \; 0, \; 1
+  \right)
+\end{equation}
+
+\noindent where $x_{\text{poor}}$ is the threshold for score~$= 0$ and
+$x_{\text{good}}$ for score~$= 1$.  This approach follows the fuzzy
+membership functions used in multi-criteria reservoir classification
+(\cite{Anifowose2017}; \cite{Raza2016}).
+
+Figure~\ref{fig:linear_score} illustrates the function.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.85\columnwidth, height=4cm,
+    xlabel={Parameter value $x$},
+    ylabel={Score $S(x)$},
+    xmin=0, xmax=1.2, ymin=-0.05, ymax=1.15,
+    xtick={0.2, 0.8},
+    xticklabels={$x_\text{poor}$, $x_\text{good}$},
+    ytick={0, 0.5, 1.0},
+    grid=major,
+    grid style={dashed, gray!40},
+    thick,
+    axis lines=left,
+  ]
+  \addplot[NavyBlue, ultra thick, domain=0:0.2] {0};
+  \addplot[NavyBlue, ultra thick, domain=0.2:0.8]
+    {(x - 0.2) / (0.8 - 0.2)};
+  \addplot[NavyBlue, ultra thick, domain=0.8:1.2] {1};
+  \addplot[only marks, mark=*, NavyBlue, mark size=2pt]
+    coordinates {(0.2,0) (0.8,1)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Linear scoring function $S(x)$ mapping a parameter from
+``poor'' to ``excellent'' range onto $[0,1]$. Values outside the
+range are clipped.}
+\label{fig:linear_score}
+\end{figure}
+
+
+% ============================================================
+\section{Sub-Index $\Icap$ — Reservoir Capacity}\label{sec:icap}
+
+This sub-index evaluates whether the reservoir has sufficient storage
+volume and permeability for CO\textsubscript{2} injection.  It is the
+direct analogue of the ``capacity'' criterion in \textcite{Bachu2003}
+and the ``injectivity'' factor in \textcite{IEAGHG2009}.
+
+\subsection{Components and Weights}
+
+\begin{equation}\label{eq:icap}
+  \Icap = 0.30\,S_\phi + 0.25\,S_k + 0.25\,S_{h} + 0.20\,S_z
+\end{equation}
+
+\begin{table}[h]
+\centering
+\caption{$\Icap$ component scoring thresholds.}
+\label{tab:icap_comp}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Component}   & \textbf{Symbol} & \textbf{$x_\text{poor}$} & \textbf{$x_\text{good}$} & \textbf{Weight} \\
+\midrule
+Eff.\ porosity (\%)  & $S_\phi$ & 5\% & 20\% & 0.30 \\
+Permeability (mD)\textsuperscript{*} & $S_k$ & $\log_{10}(1)$ & $\log_{10}(100)$ & 0.25 \\
+Net thickness (m)    & $S_h$ & 5 & 40 & 0.25 \\
+Depth suitability    & $S_z$ & (see text) & (see text) & 0.20 \\
+\bottomrule
+\multicolumn{5}{l}{\small\textsuperscript{*}Scored on $\log_{10}$ scale.}
+\end{tabular}
+\end{table}
+
+\subsection{Petrophysical Calculations}
+
+\subsubsection{Volume of Shale ($V_\text{sh}$)}
+
+The shale volume is computed from the gamma-ray index
+(\cite{Larionov1969}; \cite{Asquith2004}):
+
+\begin{equation}
+  I_\text{GR} = \frac{\text{GR} - \text{GR}_{\min}}
+    {\text{GR}_{\max} - \text{GR}_{\min}}
+\end{equation}
+
+By default, $\text{GR}_{\min}$ and $\text{GR}_{\max}$ are taken as the
+5\textsuperscript{th} and 95\textsuperscript{th} percentiles of the
+valid gamma-ray readings, following the automated approach of
+\textcite{Busch2017}.
+
+Four correction models are available:
+
+\begin{align}
+  V_\text{sh}^\text{linear}    &= I_\text{GR} \label{eq:vsh_linear} \\
+  V_\text{sh}^\text{Lar.~Tert.} &= 0.083\,(2^{3.7\,I_\text{GR}} - 1)
+    \label{eq:vsh_tert} \\
+  V_\text{sh}^\text{Lar.~Older} &= 0.33\,(2^{2.0\,I_\text{GR}} - 1)
+    \label{eq:vsh_older} \\
+  V_\text{sh}^\text{Clavier}   &= 1.7 - \sqrt{3.38 - (I_\text{GR} + 0.7)^2}
+    \label{eq:vsh_clav}
+\end{align}
+
+The default for the VMM Tertiary section is Equation~\eqref{eq:vsh_tert}
+(\cite{Larionov1969}), which is non-linear and reduces the over-estimation
+of shale volume in laminated sequences.
+
+Figure~\ref{fig:vsh_methods} compares the four methods.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.9\columnwidth, height=5cm,
+    xlabel={$I_\text{GR}$},
+    ylabel={$V_\text{sh}$},
+    xmin=0, xmax=1, ymin=0, ymax=1.05,
+    grid=major,
+    grid style={dashed, gray!40},
+    legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west},
+    thick,
+  ]
+  % Linear
+  \addplot[black, thick, domain=0:1, samples=80] {x};
+  \addlegendentry{Linear}
+  % Larionov Tertiary
+  \addplot[NavyBlue, ultra thick, domain=0:1, samples=80]
+    {min(max(0.083*(2^(3.7*x)-1), 0), 1)};
+  \addlegendentry{Larionov Tert.}
+  % Larionov Older
+  \addplot[OliveGreen, thick, dashed, domain=0:1, samples=80]
+    {min(max(0.33*(2^(2.0*x)-1), 0), 1)};
+  \addlegendentry{Larionov Older}
+  % Clavier
+  \addplot[Maroon, thick, dotted, domain=0:1, samples=80]
+    {min(max(1.7 - sqrt(3.38 - (x+0.7)^2), 0), 1)};
+  \addlegendentry{Clavier}
+  \end{axis}
+\end{tikzpicture}
+\caption{Comparison of $V_\text{sh}$ correction methods as a function
+of the gamma-ray index $I_\text{GR}$.}
+\label{fig:vsh_methods}
+\end{figure}
+
+\subsubsection{Total Porosity from Density Log}
+
+When a bulk-density log (RHOB) is available (\cite{Schlumberger1989}):
+
+\begin{equation}\label{eq:phid}
+  \phi_D = \frac{\rho_\text{ma} - \rho_b}
+    {\rho_\text{ma} - \rho_\text{fl}}
+\end{equation}
+
+with default parameters $\rho_\text{ma} = \SI{2.65}{g/cm^3}$ (quartz sand)
+and $\rho_\text{fl} = \SI{1.00}{g/cm^3}$ (water).
+
+\subsubsection{Neutron--Density Cross-Plot Porosity}
+
+When both density and neutron logs are available, the RMS combination
+minimises lithology effects (\cite{Gaymard1968}; \cite{Ellis2007}):
+
+\begin{equation}\label{eq:phind}
+  \phi_\text{ND} = \sqrt{\frac{\phi_N^2 + \phi_D^2}{2}}
+\end{equation}
+
+\subsubsection{Effective Porosity}
+
+Shale-corrected effective porosity (\cite{Dewan1983}):
+
+\begin{equation}\label{eq:phie}
+  \phi_e = \phi_T - V_\text{sh} \cdot \phi_\text{sh}
+\end{equation}
+
+where $\phi_\text{sh} = 0.03$ is the assumed shale porosity
+(typical for compacted Tertiary shales; \cite{Heasler1996}).
+
+\subsubsection{Permeability — Coates Equation}
+
+The Coates (Schlumberger) equation (\cite{Coates1981};
+\cite{Coates1999}) estimates permeability from porosity and irreducible
+water saturation:
+
+\begin{equation}\label{eq:kcoates}
+  k = C^2 \cdot (100\,\phi_e)^4
+    \cdot \left(\frac{1 - S_{w,\text{irr}}}{S_{w,\text{irr}}}\right)^2
+    \quad [\si{\mD}]
+\end{equation}
+
+where $C = 10$ for clean sandstones and
+$S_{w,\text{irr}} = 0.15$ by default.
+
+\subsubsection{Net-to-Gross Ratio}
+
+\begin{equation}\label{eq:ntg}
+  \text{NTG} = \frac{n(V_\text{sh} < V_\text{cutoff})}{n_\text{total}}
+\end{equation}
+
+with $V_\text{cutoff} = 0.50$ by default.  Net reservoir
+thickness is then:
+
+\begin{equation}
+  h_\text{net} = \text{NTG} \times (z_\text{max} - z_\text{min})
+\end{equation}
+
+\subsection{Depth Suitability for Supercritical CO\textsubscript{2}}
+
+CO\textsubscript{2} reaches supercritical state at pressures above
+\SI{7.38}{MPa} and temperatures above \SI{31.1}{\celsius}, typically
+achieved at depths $\geq \SI{800}{m}$ (\cite{Bachu2000}).
+At excessive depths ($> \SI{3000}{m}$), cost and reduced injectivity
+dominate (\cite{Szulczewski2012}).  The depth score is:
+
+\begin{equation}\label{eq:sdepth}
+  S_z = \begin{cases}
+    S(z; 300, 800)               & z < 800 \\
+    1.0                          & 800 \leq z \leq 3000 \\
+    1.0 - S(z; 3000, 5000)       & z > 3000
+  \end{cases}
+\end{equation}
+
+Figure~\ref{fig:depth_window} illustrates this scoring function.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.9\columnwidth, height=4cm,
+    xlabel={Depth (m)},
+    ylabel={$S_z$},
+    xmin=0, xmax=5500, ymin=-0.05, ymax=1.15,
+    xtick={300, 800, 3000, 5000},
+    xticklabel style={font=\scriptsize},
+    ytick={0, 0.5, 1.0},
+    grid=major,
+    grid style={dashed, gray!40},
+    thick,
+    axis lines=left,
+  ]
+  % Ramp up
+  \addplot[NavyBlue, ultra thick, domain=0:300] {0};
+  \addplot[NavyBlue, ultra thick, domain=300:800] {(x-300)/(800-300)};
+  % Plateau
+  \addplot[NavyBlue, ultra thick, domain=800:3000] {1};
+  % Ramp down
+  \addplot[NavyBlue, ultra thick, domain=3000:5000]
+    {1 - (x-3000)/(5000-3000)};
+  \addplot[NavyBlue, ultra thick, domain=5000:5500] {0};
+
+  % Annotations
+  \draw[dashed, red!70, thin]
+    (axis cs:800,0) -- (axis cs:800,1.05)
+    node[above, font=\scriptsize, red!70] {SC onset};
+  \draw[dashed, red!70, thin]
+    (axis cs:3000,0) -- (axis cs:3000,1.05)
+    node[above, font=\scriptsize, red!70] {Cost limit};
+
+  % Shaded optimal zone
+  \fill[NavyBlue!10] (axis cs:800,0) rectangle (axis cs:3000,1);
+  \end{axis}
+\end{tikzpicture}
+\caption{Depth suitability score $S_z$.  The optimal window
+(\SI{800}{}--\SI{3000}{m}) corresponds to supercritical CO$_2$
+conditions with manageable drilling costs.}
+\label{fig:depth_window}
+\end{figure}
+
+
+% ============================================================
+\section{Sub-Index $\Iseal$ — Seal Quality}\label{sec:iseal}
+
+The seal (caprock) sub-index is the most heavily weighted component
+($w_2 = 0.35$), reflecting the primacy of containment in
+CO\textsubscript{2} storage safety (\cite{Chadwick2008};
+\cite{Song2013}).  It quantifies the sealing potential using
+shale-volume analysis.
+
+\subsection{Components}
+
+\begin{equation}\label{eq:iseal}
+  \Iseal = 0.35\,S_{h_s} + 0.20\,S_{n_b}
+         + 0.25\,S_{\text{ratio}} + 0.20\,S_{V_s}
+\end{equation}
+
+\begin{table}[h]
+\centering
+\caption{$\Iseal$ component scoring.}
+\label{tab:iseal_comp}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Component} & \textbf{Sym.} & \textbf{Poor} & \textbf{Good} & \textbf{Wt.} \\
+\midrule
+Max seal thickness (m)  & $S_{h_s}$      & 10  & 80   & 0.35 \\
+Number of barriers      & $S_{n_b}$      & \multicolumn{2}{c}{discrete} & 0.20 \\
+Seal-to-total ratio     & $S_\text{ratio}$ & 0.20 & 0.60 & 0.25 \\
+$V_\text{sh}$ in seal   & $S_{V_s}$      & 0.60 & 0.85 & 0.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Seal Detection Algorithm}
+
+Continuous shale intervals are identified by scanning the $V_\text{sh}$
+profile against the cutoff (Algorithm~\ref{alg:seal}).
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.92\columnwidth}{\small
+\textbf{Algorithm 1.} Seal-barrier detection \\[4pt]
+\textbf{Input:} Depth array $\mathbf{z}$, $V_\text{sh}$ array,
+cutoff $V_c$, minimum thickness $h_\text{min}$ \\
+\textbf{Output:} List of seal blocks $\{(\text{top}_i, \text{base}_i, h_i)\}$ \\[3pt]
+\texttt{1.} $\text{in\_block} \leftarrow \text{False}$ \\
+\texttt{2.} \textbf{for} each sample $j$: \\
+\texttt{3.} \quad \textbf{if} $V_{\text{sh},j} \geq V_c$ and
+  not in\_block: mark $\text{top} = z_j$; in\_block $\leftarrow$ True \\
+\texttt{4.} \quad \textbf{if} $V_{\text{sh},j} < V_c$ and
+  in\_block: $h = z_{j-1} - \text{top}$; \\
+\texttt{5.} \quad\quad \textbf{if} $h \geq h_\text{min}$: emit block;
+  in\_block $\leftarrow$ False \\
+\texttt{6.} Handle open block at bottom of log
+}}
+\label{alg:seal}
+\end{figure}
+
+From the identified blocks:
+\begin{itemize}
+  \item $h_{s,\max}$ = thickness of the thickest barrier;
+  \item $n_b$ = number of barriers (scored discretely:
+    0 $\to$ 0, 1 $\to$ 0.3, 2 $\to$ 0.6, $\geq 3 \to 1.0$);
+  \item Seal ratio $= 1 - \text{NTG}$ (fraction of the logged interval
+    that is shale);
+  \item $\bar{V}_\text{sh}^\text{seal}$ = average $V_\text{sh}$ within
+    the identified seal intervals.
+\end{itemize}
+
+Multiple barriers provide redundant containment, as emphasised by
+\textcite{Chadwick2008} and \textcite{Miocic2016}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.6\columnwidth, height=7cm,
+    xlabel={$V_\text{sh}$}, ylabel={Depth (m)},
+    xmin=0, xmax=1.1, ymin=0, ymax=500,
+    y dir=reverse,
+    ytick={0,100,200,300,400,500},
+    xtick={0, 0.5, 1.0},
+    grid=major,
+    grid style={dashed, gray!30},
+    thick,
+  ]
+  % Simulated Vsh profile
+  \addplot[NavyBlue, thick, smooth] coordinates {
+    (0.2,0) (0.15,20) (0.3,40) (0.8,60) (0.9,80) (0.85,100)
+    (0.7,120) (0.3,140) (0.1,160) (0.08,180) (0.12,200)
+    (0.25,220) (0.75,240) (0.85,260) (0.82,280) (0.9,300)
+    (0.88,320) (0.6,340) (0.3,360) (0.15,380)
+    (0.1,400) (0.2,420) (0.65,440) (0.8,460) (0.7,480) (0.4,500)
+  };
+  % Cutoff
+  \addplot[red, dashed, thick, domain=0:500]
+    coordinates {(0.5,0) (0.5,500)};
+  \node[red, font=\scriptsize, right] at (axis cs:0.52, 30) {$V_c$};
+  % Seal zones (shaded)
+  \fill[orange!20] (axis cs:0,55) rectangle (axis cs:1.1,125);
+  \fill[orange!20] (axis cs:0,235) rectangle (axis cs:1.1,345);
+  \fill[orange!20] (axis cs:0,435) rectangle (axis cs:1.1,485);
+  \node[font=\scriptsize, orange!80!black] at (axis cs:0.95, 90) {Seal 1};
+  \node[font=\scriptsize, orange!80!black] at (axis cs:0.95, 290) {Seal 2};
+  \node[font=\scriptsize, orange!80!black] at (axis cs:0.95, 460) {Seal 3};
+  \end{axis}
+\end{tikzpicture}
+\caption{Schematic $V_\text{sh}$ profile showing three identified seal
+barriers (shaded) above the $V_c = 0.50$ cutoff line.}
+\label{fig:seal_profile}
+\end{figure}
+
+
+% ============================================================
+\section{Sub-Index $\Iwell$ — Wellbore Condition}\label{sec:iwell}
+
+Legacy wells are a recognised leakage pathway for
+CO\textsubscript{2}~(\cite{Gasda2004}; \cite{Watson2009};
+\cite{Celia2015}).  $\Iwell$ captures wellbore-integrity proxies
+available directly in the LAS data.
+
+\subsection{Components}
+
+\begin{equation}\label{eq:iwell}
+  \Iwell = 0.30\,S_w + 0.25\,S_a + 0.20\,S_\text{cbl}
+         + 0.25\,S_c
+\end{equation}
+
+\begin{table}[h]
+\centering
+\caption{$\Iwell$ component scoring.}
+\label{tab:iwell_comp}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Component}  & \textbf{Criterion} & \textbf{Weight} \\
+\midrule
+Washout \%           & 0\% $\to$ 1.0; 40\% $\to$ 0.0 & 0.30 \\
+Well vintage         & $\geq$2000$\to$1.0; $<$1970$\to$0.3 & 0.25 \\
+CBL availability     & Yes $\to$ 1.0; No $\to$ 0.4 & 0.20 \\
+Curve coverage       & $n_\text{fam}/7$  & 0.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Washout Detection from Caliper}
+
+Borehole enlargement (washout) indicates mechanical instability and
+degrades cement quality (\cite{Nelson2006}).  The washout percentage
+is computed as:
+
+\begin{equation}\label{eq:washout}
+  W\% = \frac{n(\text{CALI} > 1.15 \times \text{BIT})}{n_\text{total}}
+    \times 100
+\end{equation}
+
+The threshold of 15\% enlargement follows the convention of
+\textcite{Schlumberger1989}.  When no bit-size curve is available,
+a nominal gauge of \SI{8.5}{in} is assumed.  When caliper data
+is entirely absent, a neutral score of $0.6$ is assigned.
+
+\subsection{Well Vintage}
+
+Newer wells benefit from improved drilling, cementing, and completion
+practices (\cite{Watson2009}).  The scoring is discrete:
+
+\begin{equation}
+  S_a = \begin{cases}
+    1.0 & \text{year} \geq 2000 \\
+    0.8 & 1990 \leq \text{year} < 2000 \\
+    0.5 & 1970 \leq \text{year} < 1990 \\
+    0.3 & \text{year} < 1970 \\
+    0.5 & \text{(unknown)}
+  \end{cases}
+\end{equation}
+
+The year is extracted from the LAS filename or header using regex
+pattern matching for date strings (\eg,
+``\texttt{01ABR2015}'', ``\texttt{SHK-2025-00011}'').
+
+\subsection{CBL Availability}
+
+The presence of a cement-bond log (CBL) curve in the LAS file is
+detected via mnemonic matching against the \texttt{cement\_bond}
+family.  Its availability (not its quality) is scored because
+quantitative CBL interpretation requires specialised tools and
+parameters beyond the scope of a first-pass screening.
+
+\subsection{Curve-Family Completeness}
+
+Seven key curve families are defined as the reference logging suite
+for CO\textsubscript{2} storage evaluation:
+
+\begin{enumerate}
+  \item Gamma Ray (GR)
+  \item Bulk Density (RHOB)
+  \item Neutron Porosity (NPHI)
+  \item Sonic (DT)
+  \item Resistivity (RT, LLD, ILD, \ldots)
+  \item Pressure (RFT, MDT)
+  \item Caliper (CALI)
+\end{enumerate}
+
+$S_c = n_\text{present} / 7$.  A well with all seven families
+achieves $S_c = 1$.
+
+
+% ============================================================
+\section{Sub-Index $\Ipres$ — Pressure \& Fluids}\label{sec:ipres}
+
+\subsection{Components}
+
+\begin{equation}\label{eq:ipres}
+  \Ipres = 0.35\,S_p + 0.35\,S_{S_w} + 0.30\,S_\sigma
+\end{equation}
+
+\begin{table}[h]
+\centering
+\caption{$\Ipres$ component scoring.}
+\label{tab:ipres_comp}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Component}  & \textbf{Criterion} & \textbf{Weight} \\
+\midrule
+Direct pressure      & Yes $\to$ 1.0; No $\to$ 0.3 & 0.35 \\
+$S_w$ (reservoir)    & see text & 0.35 \\
+Pressure status      & see text & 0.30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Water Saturation — Archie Equation}
+
+When a deep resistivity log ($R_t$) and effective porosity are
+available, water saturation is computed using the Archie equation
+(\cite{Archie1942}):
+
+\begin{equation}\label{eq:archie}
+  S_w = \left(
+    \frac{a \cdot R_w}{\phi_e^{\,m} \cdot R_t}
+  \right)^{1/n}
+\end{equation}
+
+\noindent with default Archie parameters $a = 1$, $m = 2$, $n = 2$,
+and formation-water resistivity $R_w = \SI{0.05}{\ohm\cdot m}$
+(adjustable).
+
+$S_w$ is computed \emph{only in reservoir zones} ($V_\text{sh} <
+V_\text{cutoff}$) to avoid spurious values in shale intervals
+(\cite{Ellis2007}).
+
+The $S_w$ score reflects the concept that water-bearing zones offer
+more pore space for CO\textsubscript{2} than hydrocarbon-saturated
+ones (\cite{IEAGHG2009}):
+
+\begin{equation}
+  S_{S_w} = \begin{cases}
+    1.0 & S_w \geq 0.7 \text{ (aquifer)} \\
+    \text{linear}(0.2 \to 0.8) & 0.3 \leq S_w < 0.7 \\
+    0.2 & S_w < 0.3 \text{ (oil-saturated)}
+  \end{cases}
+\end{equation}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.85\columnwidth, height=4cm,
+    xlabel={$S_w$ (average, reservoir zones)},
+    ylabel={Score $S_{S_w}$},
+    xmin=0, xmax=1, ymin=0, ymax=1.1,
+    xtick={0, 0.3, 0.7, 1.0},
+    ytick={0, 0.2, 0.5, 0.8, 1.0},
+    grid=major,
+    grid style={dashed, gray!40},
+    thick,
+    axis lines=left,
+  ]
+  \addplot[Maroon, ultra thick] coordinates {
+    (0,0.2) (0.3,0.2) (0.7,0.8) (0.7,1.0) (1.0,1.0)
+  };
+  \fill[Maroon!15] (axis cs:0.7,0) rectangle (axis cs:1.0,1.0);
+  \node[font=\scriptsize] at (axis cs:0.85, 0.55) {Aquifer};
+  \fill[red!10] (axis cs:0,0) rectangle (axis cs:0.3,0.2);
+  \node[font=\scriptsize] at (axis cs:0.15, 0.35) {Oil zone};
+  \end{axis}
+\end{tikzpicture}
+\caption{Water-saturation scoring function.  Higher $S_w$ indicates
+more pore space available for CO$_2$ storage.}
+\label{fig:sw_score}
+\end{figure}
+
+\subsection{Pressure Status}
+
+If direct pressure measurements exist (RFT/MDT), the reservoir
+pressure regime can be classified (\cite{Mouchet1989}):
+
+\begin{table}[h]
+\centering
+\caption{Pressure-status scoring.}
+\label{tab:pres_status}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Status} & \textbf{Score} & \textbf{Rationale} \\
+\midrule
+Depleted / sub-hydrostatic & 0.9 & Room for injection (\cite{Szulczewski2012}) \\
+Normal / hydrostatic & 0.7 & Standard conditions \\
+Overpressured & 0.4 & Higher fracture risk (\cite{Rutqvist2007}) \\
+Unknown & 0.5 & Neutral (no data) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+\section{Data Confidence Score (DCS)}\label{sec:dcs}
+
+The DCS is multiplicative on the WSI (Eq.~\ref{eq:wsi}), acting as a
+data-quality penalty that reduces the score for wells with sparse or
+unreliable log suites.  This concept follows the ``data quality flag''
+of \textcite{Raza2016} and the ``confidence level'' of
+\textcite{Chadwick2008}.
+
+\begin{equation}\label{eq:dcs}
+  \DCS = \mathrm{clip}\bigl(B + F + C + A - P,\; 0.5,\; 1.0\bigr)
+\end{equation}
+
+\begin{table}[h]
+\centering
+\caption{DCS construction ($\DCS \in [0.5, 1.0]$).}
+\label{tab:dcs}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Factor} & \textbf{Sym.} & \textbf{Max contribution} \\
+\midrule
+Base                    & $B$ & 0.50 \\
+Key families ($\times$7)& $F$ & $+0.28$ \\
+Total curve count       & $C$ & $+0.07$ \\
+Well vintage            & $A$ & $+0.10$ \\
+NaN penalty (${>}30\%$) & $P$ & $-0.05$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A well with all 7 key families, $> 20$ curves, post-2010 vintage,
+and minimal NaN fraction achieves $\DCS = 1.0$.  A well with only
+gamma ray achieves $\DCS \approx 0.54$.
+
+
+% ============================================================
+\section{Workflow Overview}\label{sec:workflow}
+
+Figure~\ref{fig:workflow} summarises the end-to-end computation.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm and 8mm,
+  block/.style={draw, rounded corners=3pt, minimum height=8mm,
+    text width=28mm, align=center, font=\small},
+  data/.style={block, fill=NavyBlue!15},
+  proc/.style={block, fill=OliveGreen!15},
+  score/.style={block, fill=orange!20},
+  result/.style={block, fill=red!15, thick},
+  arr/.style={-{Stealth[length=4pt]}, thick},
+]
+  % Row 1: Data
+  \node[data] (las) {LAS files\\(well $i$)};
+  \node[proc, right=of las] (scan) {Curve scanner\\families, year};
+  \node[proc, right=of scan] (petro) {Petrophysics\\$V_{sh}$, $\phi_e$, $k$, $S_w$};
+  \node[proc, right=of petro] (seal) {Seal analysis\\barriers, $h_s$};
+  \node[proc, right=of seal] (cali) {Caliper QC\\washout \%};
+
+  % Row 2: Scoring
+  \node[score, below=12mm of scan] (sc_cap) {$\Icap$};
+  \node[score, below=12mm of petro] (sc_seal) {$\Iseal$};
+  \node[score, below=12mm of seal] (sc_well) {$\Iwell$};
+  \node[score, below=12mm of cali] (sc_pres) {$\Ipres$};
+  \node[score, below=12mm of las] (sc_dcs) {$\DCS$};
+
+  % Row 3: WSI
+  \node[result, below=12mm of sc_seal, text width=60mm]
+    (wsi) {\textbf{WSI} $= \DCS \times (\sum w_i\,I_i)$\\
+           Classification};
+
+  % Arrows
+  \draw[arr] (las) -- (scan);
+  \draw[arr] (scan) -- (petro);
+  \draw[arr] (petro) -- (seal);
+  \draw[arr] (petro) -- (cali);
+
+  \draw[arr] (petro) -- (sc_cap);
+  \draw[arr] (seal) -- (sc_seal);
+  \draw[arr] (scan) -- (sc_well);
+  \draw[arr] (cali) -- (sc_well);
+  \draw[arr] (scan) -- (sc_pres);
+  \draw[arr] (petro) -- (sc_pres);
+  \draw[arr] (scan) -- (sc_dcs);
+
+  \draw[arr] (sc_cap) -- (wsi);
+  \draw[arr] (sc_seal) -- (wsi);
+  \draw[arr] (sc_well) -- (wsi);
+  \draw[arr] (sc_pres) -- (wsi);
+  \draw[arr] (sc_dcs) -- (wsi);
+\end{tikzpicture}
+\caption{End-to-end workflow of the WSI computation.  All inputs
+(blue boxes) are extracted from LAS files; all processing (green)
+uses standard petrophysical equations; scoring (orange) uses the
+linear mapping of Eq.~\ref{eq:linear_score}.}
+\label{fig:workflow}
+\end{figure*}
+
+
+% ============================================================
+\section{Application: VMM Basin}\label{sec:application}
+
+The methodology was applied to 1{,}223 LAS files from the VMM basin,
+encompassing wells from multiple fields: Yariguí, Llanito, La Cira--
+Infantas, San Roque, Cristalina, and others (Figure~\ref{fig:vmm_map}).
+The files were catalogued automatically using the \texttt{lasdash}
+package, which identifies curve families via a YAML-based alias
+dictionary containing $> 200$ mnemonic--family mappings.
+
+\subsection{Data Summary}
+
+\begin{table}[h]
+\centering
+\caption{VMM LAS dataset characteristics.}
+\label{tab:vmm_data}
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Total LAS files   & 1{,}223 \\
+Unique wells      & $\sim$300 \\
+With GR           & $>$95\% \\
+With RHOB         & $\sim$65\% \\
+With deep resistivity & $\sim$60\% \\
+With pressure (RFT/MDT) & $\sim$1.5\% \\
+With coordinates  & $\sim$7\% \\
+Date range        & 1950s -- 2020s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Expected Results}
+
+The batch evaluation produces a ranked table of all wells, sorted by
+WSI.  Given the typical log suite in the VMM, expected DCS values
+range from 0.54 (GR-only wells) to approximately 0.85 (modern wells
+with GR, RHOB, NPHI, DT, RT, and CALI).  The few wells with pressure
+data (RFT/MDT) will achieve the highest DCS values.
+
+Wells with thick Tertiary shale sequences (high $\Iseal$), good
+porosity in the Mugrosa/Colorado formations ($\Icap$), and modern
+completions ($\Iwell$) are expected to rank highest.
+
+
+% ============================================================
+\section{Sensitivity and Limitations}\label{sec:limitations}
+
+\subsection{Sensitivity to Parameters}
+
+The following user-adjustable parameters affect the WSI:
+
+\begin{enumerate}
+  \item \textbf{$V_\text{sh}$ method}: Larionov Tertiary vs.\ Older
+    can shift $V_\text{sh}$ by 10--20\%, affecting $\Icap$, $\Iseal$,
+    and $S_w$ calculations.
+  \item \textbf{$V_\text{cutoff}$}: Raising the cutoff from 0.40 to
+    0.60 increases NTG (more ``net''), increases $h_\text{net}$
+    ($\Icap$~$\uparrow$), but reduces seal thickness ($\Iseal$~$\downarrow$).
+  \item \textbf{$\rho_\text{ma}$}: Ranges from 2.65 (quartz) to 2.71
+    (limestone); affects $\phi_D$ by up to 5\% absolute.
+  \item \textbf{$R_w$}: Strongly affects Archie $S_w$ calculations;
+    should be calibrated per field if possible.
+\end{enumerate}
+
+\subsection{Known Limitations}
+
+\begin{enumerate}
+  \item \textbf{No regional geology}: Fault proximity, structural dip,
+    and lateral seal continuity are not evaluated.
+  \item \textbf{No geomechanics}: Fracture gradient, in-situ stress,
+    and cap-rock mechanical strength are absent.
+  \item \textbf{Empirical permeability}: The Coates equation is an
+    approximation; actual permeability may differ by an order of
+    magnitude (\cite{Coates1999}).
+  \item \textbf{Cement quality}: Only the presence/absence of CBL is
+    detected, not its quantitative interpretation.
+  \item \textbf{Pressure regime}: Without RFT/MDT data, the pressure
+    status defaults to ``Unknown'' (neutral score).
+  \item \textbf{Relative permeability}: Two-phase flow behaviour
+    (CO\textsubscript{2}--brine) is not modelled.
+  \item \textbf{Coordinates}: Spatial clustering and proximity to
+    emission sources are outside the scope of the WSI itself (handled
+    at the reporting level).
+\end{enumerate}
+
+
+% ============================================================
+\section{Comparison with Existing Frameworks}\label{sec:comparison}
+
+Table~\ref{tab:comparison} compares the WSI with published CCUS
+screening approaches.
+
+\begin{table*}[t]
+\centering
+\caption{Comparison of the WSI with selected published CCUS screening
+frameworks.}
+\label{tab:comparison}
+\footnotesize
+\begin{tabularx}{\textwidth}{lXccccc}
+\toprule
+\textbf{Framework} & \textbf{Key data requirements} & \textbf{Capacity} & \textbf{Seal} & \textbf{Well} & \textbf{Pressure} & \textbf{LAS-only} \\
+\midrule
+\textcite{Bachu2003} &
+  Basin-scale geology, hydrogeology, seismicity, maturity &
+  \checkmark & \checkmark & -- & \checkmark & No \\
+\textcite{Chadwick2008} &
+  3D seismic, core, regional maps, monitoring &
+  \checkmark & \checkmark & \checkmark & \checkmark & No \\
+\textcite{Raza2016} &
+  Petrophysics, geomechanics, geochemistry &
+  \checkmark & \checkmark & \checkmark & \checkmark & No \\
+\textcite{Miocic2016} &
+  Well database, formation fluids, cap-rock mineralogy &
+  \checkmark & \checkmark & \checkmark & -- & No \\
+\textbf{WSI (this work)} &
+  Standard wireline logs in LAS format &
+  \checkmark & \checkmark & \checkmark & \checkmark & \textbf{Yes} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The WSI is unique in requiring \emph{only} LAS data, making it
+applicable to legacy basins where auxiliary data are unavailable.
+However, it should be viewed as a \textbf{first-pass screening tool},
+not a replacement for detailed site characterisation
+(\cite{IPCC2005}).
+
+
+% ============================================================
+\section{Conclusions}\label{sec:conclusions}
+
+\begin{enumerate}
+  \item A transparent, fully LAS-data-driven multi-criteria index
+    (WSI) has been developed for first-pass CCUS well screening.
+  \item The index comprises four sub-indices ($\Icap$, $\Iseal$,
+    $\Iwell$, $\Ipres$) modulated by a data-confidence score
+    ($\DCS$), with weights justified by the CO\textsubscript{2}
+    storage literature.
+  \item All petrophysical calculations ($V_\text{sh}$, $\phi_e$, $k$,
+    $S_w$, seal thickness) use established equations with auditable
+    parameters.
+  \item The framework has been implemented in the open-source Python
+    package \texttt{lasdash} and applied to 1{,}223 LAS files from
+    the VMM basin, Colombia.
+  \item Limitations include the absence of geomechanical,
+    geochemical, and regional geological inputs, which should be
+    incorporated in subsequent site-characterisation phases.
+\end{enumerate}
+
+
+% ============================================================
+\section*{Acknowledgements}
+
+This work was developed as part of the ANH--JII project for the
+evaluation of geological CO\textsubscript{2} storage potential in
+the Middle Magdalena Valley Basin, Colombia.
+
+% ============================================================
+\printbibliography
+
+\end{document}

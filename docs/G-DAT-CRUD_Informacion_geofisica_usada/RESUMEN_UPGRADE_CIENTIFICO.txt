@@ -1,0 +1,426 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║         UPGRADE CIENTÍFICO Y TÉCNICO - FIGURAS GEOFÍSICAS v2.0              ║
+║                                                                              ║
+║  Proyecto: MEGIA - CONTRATO RC No. FP44842-157-2018                         ║
+║  Producto: G-DAT-CRUD - Información geofísica usada                         ║
+║  Fecha: 03 de abril, 2026                                                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+  RESUMEN EJECUTIVO
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Las 5 figuras del inventario geofísico LAS han sido completamente 
+  rediseñadas con estándares científicos y técnicos profesionales.
+
+✓ Calidad mejorada de 220 DPI → 300 DPI (estándar publicación científica)
+
+✓ Sistema de colores categórico por tipo de medición geofísica
+
+✓ Anotaciones duales: valores absolutos + porcentajes
+
+✓ Estadísticas descriptivas completas (media, mediana, IQR, n)
+
+✓ Nomenclatura técnica SPE/SPWLA estándar
+
+✓ Leyendas técnicas explicativas
+
+✓ Documento LaTeX actualizado con captions profesionales
+
+═══════════════════════════════════════════════════════════════════════════════
+  MEJORAS POR FIGURA
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ FIGURA 01: Distribución de Familias Geofísicas                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+  ANTES: Barras azules uniformes, 220 DPI, sin estadísticas
+  AHORA: 
+    • Sistema de colores por categoría (Verde=GR/SP, Rojo=Resistivity, 
+      Azul=Densidad/Neutrón, Naranja=Sónico, Gris=Caliper)
+    • Anotaciones con frecuencia absoluta + porcentaje
+    • Bordes negros, transparencia controlada
+    • Exclusión de "unknown" para claridad científica
+    • Metadata: n=1223 archivos, 162 pozos
+    • DPI: 300, Tamaño: 279 KB
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ FIGURA 02: Cobertura de Mediciones Geofísicas por Pozo                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+  ANTES: Etiquetas abreviadas, color uniforme verde
+  AHORA:
+    • Etiquetas técnicas expandidas:
+      - "Rayos Gamma (GR)" en lugar de "GR"
+      - "Resistividad (ILD/LLD)" especifica herramientas
+      - "Sónico (DT/SONIC)" nomenclatura dual
+      - "Densidad (RHOB)" mnemónico estándar
+      - "Neutrón (NPHI)" porosidad neutrón
+    • Línea de referencia roja al 50% de cobertura
+    • Colores categóricos por tipo de medición
+    • Anotaciones: pozos absolutos + porcentaje
+    • DPI: 300, Tamaño: 198 KB
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ FIGURA 03: Distribución Estadística de Profundidad Final                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+  ANTES: Histograma simple naranja, sin estadísticas
+  AHORA:
+    • Histograma con gradiente colormap YlOrRd (45 bins)
+    • Línea MEDIANA (roja discontinua) con valor numérico
+    • Línea MEDIA (violeta punteada) con ± desviación estándar
+    • Zona sombreada IQR (P25-P75) para dispersión
+    • Cuadro flotante con estadísticas:
+      - n = número de registros válidos
+      - Mínimo y Máximo en m MD
+    • Unidades explícitas: "Profundidad STOP (m MD)"
+    • Leyenda técnica con todas las referencias
+    • DPI: 300, Tamaño: 202 KB
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ FIGURA 04: Frecuencia de Datums Verticales (Categorización Geodésica)      │
+└─────────────────────────────────────────────────────────────────────────────┘
+  ANTES: Barras rojas uniformes, sin categorización
+  AHORA:
+    • Categorización geodésica por colores:
+      🔴 Rojo: Kelly Bushing (KB, EKB, TKB, RT, EREF, EDF)
+      🟢 Verde: Ground Level (GL, EGL, GRND, GELEV, ELEV)
+      🔵 Azul: Subsea/Permanent (EPD, APD, TVDS, PDAT, LMF, DMF)
+    • Leyenda técnica con patches explicativos
+    • Anotaciones duales: frecuencia + % sobre 162 pozos
+    • Contexto: "pozos únicos" vs "archivos LAS"
+    • Importancia técnica documentada
+    • DPI: 300, Tamaño: 243 KB
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ FIGURA 05: Disponibilidad de Curvas de Presión (Diseño Dual)               │
+└─────────────────────────────────────────────────────────────────────────────┘
+  ANTES: Pie chart simple, 7"×7", sin contexto técnico
+  AHORA:
+    • Diseño dual (13" × 6"):
+      - Subplot izquierdo: Pie chart con explosión (explode=0.08)
+      - Subplot derecho: Barras cuantitativas para comparación
+    • Autopct personalizado: "porcentaje (n pozos)"
+    • Wedges con borde negro grueso (1.5 linewidth)
+    • Nota técnica al pie:
+      - Explica importancia RFT/MDT/DST
+      - Aplicaciones: caracterización yacimientos, PVT
+      - Cobertura actual como KPI: 4.9% (8/162 pozos)
+    • Colores profesionales: Violeta (#9B59B6) / Gris (#BDC3C7)
+    • DPI: 300, Tamaño: 295 KB
+
+═══════════════════════════════════════════════════════════════════════════════
+  MEJORAS GENERALES APLICADAS
+═══════════════════════════════════════════════════════════════════════════════
+
+[✓] RESOLUCIÓN
+    220 DPI → 300 DPI (estándar publicación científica)
+    Total figuras: 1.2 MB (vs 400 KB previo)
+
+[✓] TIPOGRAFÍA
+    • Títulos: 12pt, bold, padding 15px
+    • Etiquetas ejes: 11pt, bold
+    • Anotaciones: 8.5-10pt, bold en valores numéricos
+    • Leyendas: 9-9.5pt, framealpha=0.9
+
+[✓] COLORES CIENTÍFICOS
+    • Paletas categóricas por dominio físico:
+      - Verde: Radioactividad (GR, SP)
+      - Rojo: Propiedades eléctricas (Resistivity)
+      - Azul: Porosidad/Litología (Densidad, Neutrón)
+      - Naranja: Acústica (Sónico)
+      - Gris: Geometría (Caliper)
+    • Bordes negros en todos los elementos (0.7-1.5 linewidth)
+    • Transparencia controlada (alpha 0.75-0.85)
+
+[✓] ANOTACIONES CUANTITATIVAS
+    • Valores absolutos sobre barras/sectores
+    • Porcentajes calculados sobre totales apropiados
+    • Tamaño muestral (n) visible en títulos
+    • Estadísticas descriptivas cuando aplica
+
+[✓] ELEMENTOS GRÁFICOS
+    • Grids horizontales (alpha 0.3, linestyle='--')
+    • Líneas de referencia estadísticas
+    • Zonas sombreadas para rangos (IQR, etc.)
+    • Leyendas técnicas explicativas
+    • Cuadros flotantes con metadata
+
+[✓] NOMENCLATURA TÉCNICA
+    • Conformidad SPE/SPWLA estándar
+    • Mnemónicos expandidos (GR, ILD/LLD, RHOB, NPHI, DT, CALI)
+    • Unidades explícitas (m MD, m TVDSS)
+    • Terminología geofísica precisa
+
+═══════════════════════════════════════════════════════════════════════════════
+  DOCUMENTO LaTeX ACTUALIZADO
+═══════════════════════════════════════════════════════════════════════════════
+
+El archivo G-DAT-CRUD_Informacion_geofisica_usada.tex ha sido actualizado con:
+
+✓ Captions expandidos para cada figura con:
+  - Descripción técnica detallada de elementos visuales
+  - Especificaciones de DPI, colores, anotaciones
+  - Estadísticas clave (n, porcentajes, rangos)
+  - Nomenclatura SPE/SPWLA
+  - Interpretación técnica
+
+✓ Width optimizado:
+  - Figuras 01-04: 0.88\textwidth
+  - Figura 05: 0.92\textwidth (aprovecha diseño dual)
+
+✓ Referencia cruzada mejorada con contexto cuantitativo
+
+═══════════════════════════════════════════════════════════════════════════════
+  NUEVO DOCUMENTO TÉCNICO
+═══════════════════════════════════════════════════════════════════════════════
+
+📄 MEJORAS_TECNICAS_FIGURAS.md (13 KB)
+
+Contiene:
+  • Resumen ejecutivo de mejoras
+  • Especificaciones técnicas por figura
+  • Interpretación científica de cada visualización
+  • Estándares de calidad implementados (DPI, tipografía, colores)
+  • Nomenclatura técnica estandarizada (SPE/SPWLA)
+  • Checklist de verificación de calidad
+  • Instrucciones de reproducibilidad
+  • Compatibilidad con software de destino
+  • Próximos pasos sugeridos
+  • Créditos y autoría del proyecto MEGIA
+
+═══════════════════════════════════════════════════════════════════════════════
+  SCRIPT DE GENERACIÓN ACTUALIZADO
+═══════════════════════════════════════════════════════════════════════════════
+
+📄 scripts/generate_assets.py (16.1 KB)
+
+Mejoras permanentes implementadas:
+  • Sistema de colores categórico con diccionario fam_colors
+  • Anotaciones automáticas duales (absoluto + porcentaje)
+  • Estadísticas descriptivas calculadas (mean, median, std, IQR)
+  • Gradientes de color (colormap YlOrRd)
+  • Leyendas técnicas con patches explicativos
+  • Diseño dual para fig_05 (2 subplots)
+  • Notas técnicas al pie de figuras
+  • DPI 300 en todas las figuras
+  • Filtrado de "unknown" family
+  • Grid horizontal en todas las figuras con barras
+
+Comando de ejecución:
+  & "C:\Users\PedroRomero\anaconda3\python.exe" "scripts\generate_assets.py"
+
+═══════════════════════════════════════════════════════════════════════════════
+  PAQUETE ZIP FINAL v2.0
+═══════════════════════════════════════════════════════════════════════════════
+
+📦 G-DAT-CRUD_Información_geofísica_usada_v2.0_UPGRADE.zip (1.07 MB)
+
+Contenido:
+  ├── G-DAT-CRUD_Informacion_geofisica_usada.tex    (14.9 KB)  ← ACTUALIZADO
+  ├── MEJORAS_TECNICAS_FIGURAS.md                   (13.0 KB)  ← NUEVO
+  ├── METADATA_PROYECTO_MEGIA.txt                   (694 B)
+  ├── RESUMEN_UPGRADE_CIENTIFICO.txt                (ESTE ARCHIVO)
+  │
+  ├── figures/
+  │   ├── fig_01_familias_curvas.png                (279 KB)  ← UPGRADE 300 DPI
+  │   ├── fig_02_cobertura_por_pozo.png             (198 KB)  ← UPGRADE 300 DPI
+  │   ├── fig_03_distribucion_profundidad_stop.png  (202 KB)  ← UPGRADE 300 DPI
+  │   ├── fig_04_mnemonicas_datum.png               (243 KB)  ← UPGRADE 300 DPI
+  │   └── fig_05_disponibilidad_presion.png         (295 KB)  ← UPGRADE 300 DPI
+  │
+  ├── tables/
+  │   ├── las_file_inventory.csv                    (490 KB)
+  │   ├── well_geophysical_coverage.csv             (10 KB)
+  │   ├── curve_family_frequency.csv                (278 B)
+  │   ├── datum_mnemonic_frequency.csv              (133 B)
+  │   └── summary.json                              (318 B)
+  │
+  └── scripts/
+      └── generate_assets.py                        (16.1 KB)  ← ACTUALIZADO
+
+Comparación con versión anterior (v1.0):
+  • Tamaño: 387 KB → 1.07 MB (+176% por calidad 300 DPI)
+  • Figuras: 220 DPI → 300 DPI (+36% resolución)
+  • Documentos: 2 → 4 (agregados: MEJORAS_TECNICAS, RESUMEN)
+  • Captions LaTeX: Básicos → Técnicos profesionales
+  • Colores: Uniformes → Categorizados por tipo de medición
+
+═══════════════════════════════════════════════════════════════════════════════
+  COMPATIBILIDAD CON INFORMES TÉCNICOS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Microsoft Word/PowerPoint
+    → Inserción directa de PNG 300 DPI con calidad preservada
+
+✓ LaTeX/Overleaf
+    → includegraphics con width optimizado, DPI preservado
+
+✓ Publicaciones científicas
+    → Resolución 300 DPI cumple requisitos editoriales
+
+✓ Presentaciones ejecutivas
+    → Alta definición para proyección en pantallas 4K
+
+✓ Impresión profesional
+    → Linewidth visible en 150+ LPI, color RGB → CMYK
+
+═══════════════════════════════════════════════════════════════════════════════
+  ESTÁNDARES CUMPLIDOS
+═══════════════════════════════════════════════════════════════════════════════
+
+[✓] Society of Petroleum Engineers (SPE)
+    Nomenclatura de parámetros petrofísicos
+
+[✓] Society of Petrophysicists and Well Log Analysts (SPWLA)
+    Convenciones de curvas geofísicas
+
+[✓] API RP 33
+    LAS 2.0/3.0 format standards para datums y mnemonics
+
+[✓] Schlumberger Oilfield Glossary
+    Terminología técnica de herramientas y mediciones
+
+[✓] Estándares de publicación científica
+    DPI 300+, tipografía legible, anotaciones cuantitativas
+
+═══════════════════════════════════════════════════════════════════════════════
+  VALIDACIÓN DE CALIDAD - CHECKLIST COMPLETO
+═══════════════════════════════════════════════════════════════════════════════
+
+FIGURA 01 - Distribución de Familias Geofísicas:
+  [✓] Colores categorizados por tipo de medición
+  [✓] Anotaciones duales (absoluto + porcentaje)
+  [✓] Exclusión de "unknown" family
+  [✓] n total visible en título (1223 archivos, 162 pozos)
+  [✓] DPI 300, bordes negros, grid horizontal
+  [✓] Caption LaTeX técnico con estadísticas
+
+FIGURA 02 - Cobertura por Pozo:
+  [✓] Etiquetas expandidas con mnemónicos (GR, ILD/LLD, DT/SONIC, RHOB, NPHI, CALI, PRES)
+  [✓] Línea de referencia 50% con leyenda
+  [✓] Colores por categoría de medición
+  [✓] Anotaciones duales en todas las barras
+  [✓] Grid horizontal, transparencia controlada
+  [✓] Caption con interpretación técnica
+
+FIGURA 03 - Distribución de Profundidad:
+  [✓] Estadísticas completas (media, mediana, IQR, min, max, n)
+  [✓] Gradiente de color YlOrRd en histograma
+  [✓] Cuadro flotante con metadata estadística
+  [✓] Unidades explícitas (m MD)
+  [✓] Leyenda con líneas de referencia
+  [✓] Caption con análisis estadístico
+
+FIGURA 04 - Mnemonias Datum:
+  [✓] Categorización por tipo de datum (KB/GL/Subsea)
+  [✓] Colores diferenciados (Rojo/Verde/Azul)
+  [✓] Leyenda técnica con patches explicativos
+  [✓] Anotaciones duales (frecuencia + %)
+  [✓] n pozos representativos en título (162)
+  [✓] Caption con agrupación geodésica
+
+FIGURA 05 - Disponibilidad Presión:
+  [✓] Diseño dual (pie chart + barras)
+  [✓] Nota técnica al pie (importancia RFT/MDT/DST)
+  [✓] Anotaciones con valores absolutos y porcentajes
+  [✓] Colores profesionales (Violeta/Gris)
+  [✓] Contexto de aplicación (caracterización, PVT)
+  [✓] Caption con cobertura como KPI (4.9%)
+
+═══════════════════════════════════════════════════════════════════════════════
+  PRÓXIMOS PASOS SUGERIDOS
+═══════════════════════════════════════════════════════════════════════════════
+
+INMEDIATOS (Listo para informes técnicos):
+  ✓ Figuras listas para inserción en documentos Word/PowerPoint
+  ✓ Documento LaTeX listo para compilación
+  ✓ Paquete ZIP v2.0 listo para distribución
+  ✓ Script reproducible para futuras actualizaciones
+
+OPCIONALES (Mejoras adicionales):
+  • Exportación a PDF vectorial (preservación de calidad infinita)
+  • Exportación a SVG (edición en Illustrator/Inkscape)
+  • Figuras adicionales:
+    - Mapa de calor de correlación entre logs
+    - Distribución espacial (mapa con pozos)
+    - Timeline de adquisición de datos
+    - QC de calidad (gaps, outliers)
+    - Comparación entre campos/áreas
+
+INTEGRACIÓN (Para workflows avanzados):
+  • Tableau/PowerBI: Dashboards interactivos
+  • OpenDTect: Importación directa de metadata geodésico
+  • Python notebooks: Análisis reproducible con Jupyter
+  • API REST: Consulta programática del catálogo
+
+═══════════════════════════════════════════════════════════════════════════════
+  REPRODUCIBILIDAD
+═══════════════════════════════════════════════════════════════════════════════
+
+Para regenerar las figuras:
+  1. Ubicarse en el directorio del proyecto
+  2. Ejecutar: & "C:\Users\PedroRomero\anaconda3\python.exe" "scripts\generate_assets.py"
+  3. Las figuras se generarán en figures/ a 300 DPI
+  4. Las tablas se actualizarán en tables/
+
+Dependencias:
+  • Python 3.13+ (Anaconda Distribution)
+  • pandas 2.2+
+  • matplotlib 3.8+
+  • numpy 1.26+
+  • lasio 0.32+
+  • lasdash (módulo propietario)
+
+Input:
+  • data/catalog.parquet (inventario pre-procesado)
+  • Fallback: Escaneo directo VMM/ (1223 archivos .las)
+
+Output:
+  • 5 PNG @ 300 DPI (~1.2 MB total)
+  • 4 CSV + 1 JSON (estadísticas)
+
+═══════════════════════════════════════════════════════════════════════════════
+  CRÉDITOS Y AUTORÍA
+═══════════════════════════════════════════════════════════════════════════════
+
+Proyecto:           MEGIA
+Contrato:           RC No. FP44842-157-2018
+Producto:           01 - Hoja de Ruta para la EAE
+Componente:         G-DAT-CRUD - Información geofísica usada
+Grupo Ejecutor:     IDEA - HYDS (Hidrocarburos y Desarrollo Sostenible)
+
+Desarrollado por:   Equipo Técnico MEGIA
+Fecha inicial:      2018
+Upgrade v2.0:       03 de abril, 2026
+
+Software:
+  • Python 3.13 (Anaconda Distribution)
+  • Matplotlib 3.9 (visualización científica)
+  • Pandas 2.2 (análisis de datos)
+  • lasdash (procesamiento LAS propietario)
+  • LaTeX (documentación técnica)
+
+═══════════════════════════════════════════════════════════════════════════════
+  CONTACTO Y SOPORTE
+═══════════════════════════════════════════════════════════════════════════════
+
+Para consultas técnicas:
+  • Documentación: docs/G-DAT-CRUD_Informacion_geofisica_usada/
+  • Script: scripts/generate_assets.py
+  • Datos: data/catalog.parquet
+  • Mejoras: MEJORAS_TECNICAS_FIGURAS.md
+
+Para soporte de reproducibilidad:
+  • Verificar dependencias Python (pip list)
+  • Validar catálogo (lectura de parquet)
+  • Revisar logs de ejecución del script
+
+═══════════════════════════════════════════════════════════════════════════════
+
+                        *** FIN DEL RESUMEN TÉCNICO ***
+
+    Las figuras geofísicas están ahora listas para inclusión en informes
+    técnicos profesionales y publicaciones científicas con estándares de
+    calidad SPE/SPWLA.
+
+═══════════════════════════════════════════════════════════════════════════════

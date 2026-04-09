@@ -1,0 +1,163 @@
+well_name,n_files,has_pressure,has_gr,has_resistivity,has_sonic,has_density,has_neutron,has_caliper,max_stop
+ACORDIONER0-1,16,False,True,True,True,True,True,True,8894.0
+ACORDIONERO-3,18,False,True,True,True,True,True,True,9740.0
+AGUACHICA-1,15,False,True,True,True,False,False,True,11340.0
+ALAMO-1,1,False,False,False,False,False,False,False,6750.0
+ARCANGEL-1,1,False,False,False,False,False,False,True,7590.0
+AULLADOR-2,34,True,True,True,True,True,True,True,12142.75
+AULLADOR-2ST1,17,True,True,True,False,True,True,True,12142.75
+AURELIANO-1 ST,5,False,True,True,True,True,True,True,8084.5
+BARRANCA LEBRIJA-4,1,False,False,False,False,False,False,False,4900.0
+BARRANCA LEBRIJA-5,2,False,False,False,False,False,False,False,6520.0
+BARRANCA LEBRIJA-9,2,False,False,False,False,False,False,False,7770.0
+BOSQUES-1,14,False,False,False,False,True,True,True,12880.0
+BOSQUES-2,4,False,False,False,False,False,False,False,10516.0
+BOSQUES-3,3,False,True,True,False,True,True,True,12020.0
+BRAVAL-1,1,False,False,False,False,False,False,False,2810.0
+BRAVAL-3,1,False,False,False,False,False,False,False,950.0
+BRAVAL-4,1,False,False,False,False,False,False,False,900.0
+BRAVAL-5,1,False,False,False,False,False,False,False,810.0
+BUTURAMA-4,3,False,False,False,False,False,False,False,6733.0
+BUTURAMA-5,2,False,False,False,False,False,False,False,7820.0
+CACAO-1,1,False,False,False,False,False,False,False,9870.0
+CAGUI-1,1,False,True,False,True,False,False,True,12260.0
+CAIMAN-1,9,False,True,True,True,False,False,True,7972.0
+CAMACHO ROLDAN-1,1,False,False,False,False,False,False,False,1450.0
+CANTAGALLO-1,1,False,False,False,False,False,False,False,1200.0
+CANTAGALLO-11,5,False,False,False,False,False,False,False,7440.0
+CANTAGALLO-14,5,False,False,False,False,False,False,True,8272.0
+CANTAGALLO-16,3,False,False,False,False,False,False,False,3550.0
+CANTAGALLO-20,4,False,False,False,False,False,False,True,2814.0
+CANTAGALLO-3,1,False,False,False,False,False,False,False,4100.0
+CANTAGALLO-39,15,False,True,False,False,True,True,False,7974.5
+CANTAGALLO-5,4,False,False,False,False,False,False,False,6470.0
+CANTAGALLO-7,7,False,False,False,False,False,False,False,7400.0
+CANTAGALLO-8,7,False,False,False,False,False,False,False,8917.75
+CARAMELO-1,14,False,True,True,True,True,True,True,5416.0
+CASCABELA-1,2,False,False,False,False,False,False,False,14969.0
+COCUYO-1,4,False,True,True,True,True,False,True,10466.5
+COCUYO-1 ST 1,2,False,False,False,False,True,True,True,12870.0
+COLON-1,2,False,True,False,False,False,False,False,7958.2
+COLON-1 ST1,19,False,False,True,False,True,False,False,9128.0
+COLON6- ST,17,False,True,True,True,True,True,True,9730.0
+CRISOL-1,2,False,False,False,False,False,False,False,4090.0
+CRISTALINA-1,4,False,False,True,False,False,False,False,8830.0
+CRISTALINA-2,8,False,False,True,False,False,False,False,10296.0
+CRISTALINA-7,4,False,True,True,False,True,False,True,12712.0
+CRISTALINA-8,5,False,True,True,False,True,False,True,11680.0
+CULIMBA-1,1,False,False,False,False,False,False,False,2062.0
+CULIMBA-2,1,False,False,False,False,False,False,False,4270.0
+DONA MARIA-2,4,False,True,True,False,True,False,True,6270.0
+EL DORADO-1,17,False,True,True,True,True,True,True,11246.0
+GARZAS-2,7,False,False,True,True,False,False,False,9020.0
+GAUCHO-1X,8,False,True,True,True,False,False,True,9900.0
+GIRONDA-1,4,False,False,True,False,False,False,False,12250.0
+GUAYABO-1,1,False,False,False,False,False,False,False,3120.0
+GUAYABO-2,1,False,False,False,False,False,False,False,2110.0
+LA COQUERA-1,8,False,True,True,True,False,False,True,9360.0
+LA ESTANCIA-1,11,False,True,False,True,True,True,True,4721.5
+LA ROMPIDA-1,1,False,False,False,False,False,False,False,5600.0
+LA ROMPIDA-3,2,False,False,False,False,False,False,False,3885.0
+LA ROMPIDA-4,9,False,False,False,False,False,False,False,3010.0
+LA ROMPIDA-6,11,False,False,False,False,False,False,True,8344.0
+LAS LAJAS-1,20,False,True,True,True,True,True,True,11080.0
+LAS PARRAS-1,4,False,True,True,True,True,True,True,7320.0
+LAUREL-1,7,False,True,True,True,True,True,True,1446.0
+LLANITO NORTE-1,6,False,True,True,True,True,False,True,7280.0
+LLANITO-101,7,False,True,True,False,True,True,False,7490.0
+LLANITO-102,10,False,True,True,False,True,True,True,7960.0
+LLANITO-111 ST,2,False,False,False,False,False,False,False,7824.0
+LLANITO-17,3,False,True,True,False,False,False,False,7630.0
+LLANITO-2,4,False,True,True,False,False,False,False,7632.0
+LLANITO-32,3,False,True,True,True,False,False,True,7550.0
+LLANITO-33,6,False,True,True,True,False,False,True,7830.0
+LLANITO-71,3,False,True,True,True,False,False,True,7530.0
+LLANITO-72,7,False,True,True,False,True,True,True,7850.0
+LLANITO-79,11,False,True,True,True,True,True,True,8260.0
+LLANITO-82,3,False,True,True,False,False,False,False,7360.0
+LORA-1,4,False,True,True,False,False,False,False,10420.0
+LOS ANGELES 142-5,1,False,False,False,False,False,False,False,9840.0
+MATA-1,1,False,False,False,False,False,False,False,9670.0
+MC CARTHY-1,1,False,False,False,False,False,False,False,5438.0
+MINAS-1,3,False,False,True,False,False,False,False,8290.0
+MINAS-2,4,False,True,True,False,False,False,False,11860.0
+MORALES-1,14,False,True,True,True,True,True,True,6522.0
+MORROCOY-1,5,False,True,True,True,True,True,False,4190.0
+MOSQUITO-1,2,False,True,True,True,False,False,True,4090.0
+MUZANDA-1,16,False,True,True,True,True,True,True,10166.0
+MUZANDA-1 ST,6,False,True,True,True,False,False,False,10670.0
+NARINO-3,1,False,False,False,False,False,False,False,10561.0
+NOREAN-1,28,False,True,True,True,True,True,True,5906.0
+PATINO-1,7,False,True,True,True,True,False,True,7240.0
+PATURIA-1,1,False,False,False,False,False,False,False,8420.0
+PEDRAL-1,5,False,False,False,False,False,False,False,8810.0
+PERALONSO-2,9,False,True,True,True,True,True,False,13800.0
+PITAL-2,3,False,True,False,False,False,False,False,5920.0
+PLAYON-1,3,False,False,True,False,False,False,False,14000.0
+PRELUDIO-1,12,False,True,True,True,True,False,True,5344.0
+PUERTO-A1,1,False,True,True,False,False,False,False,1889.0
+PUNTAPIEDRA-2,14,False,True,True,True,True,True,True,12034.0
+REFORMA-1,8,False,False,False,False,False,False,False,13730.0
+RESES-1,4,False,False,False,False,False,False,False,10690.0
+RUMBERO-1,4,False,True,False,True,True,False,False,14100.0
+RUMBERO-1 ST,11,True,True,True,True,True,True,True,13970.0
+RUMBERO-2,20,False,True,True,True,True,True,True,15000.0
+SABALO-1K,26,False,True,True,True,True,True,True,10330.0
+SAN ALBERTO-1,30,True,True,True,True,True,True,True,10220.0
+SAN PABLO-1,10,False,False,True,False,False,False,False,7120.0
+SAN PABLO-2,1,False,False,False,False,False,False,False,1457.0
+SAN ROQUE-1,7,False,True,True,True,False,False,True,8880.0
+SAN ROQUE-16,2,False,True,False,False,False,False,False,8650.0
+SAN ROQUE-22,3,False,False,False,False,True,True,False,10306.1
+SANTA CATALINA-1,1,False,False,True,False,False,False,False,8945.5
+SANTA ROSA-2,53,True,True,True,True,False,False,True,3418.0
+SANTA ROSA-3 ST,31,False,True,True,True,True,True,True,3378.0
+SANTA ROSA-4,47,False,True,True,True,True,True,True,4040.0
+SILFIDE-1,2,True,False,False,False,False,False,False,5114.5999
+SIMITI-1A,13,False,True,True,True,True,True,True,3220.0
+SIMITI-2A,10,False,True,True,True,True,True,True,3010.0
+SIMITI-3,13,False,True,True,True,True,True,True,5500.0
+SOGAMOSO-1,10,False,True,True,False,False,False,True,12050.0
+SONERO-1,70,True,False,False,True,True,False,False,6017.5
+TAGUI-1,10,False,False,False,False,False,False,True,11000.0
+TATO-1,4,False,False,True,False,False,False,False,7874.0
+TIGRERA-1,18,False,True,True,True,True,False,True,6776.0
+TISQUIRAMA ESTE-1,16,False,True,True,True,True,True,True,9115.0
+TISQUIRAMA-2,1,False,False,True,False,False,False,False,8450.0
+TOPOSI-2,9,False,True,True,True,True,True,True,4640.0
+TOPOSI-2HST-1,3,False,False,False,False,False,False,False,6737.0
+TORCOROMA-1,4,False,False,True,False,False,False,False,7870.0
+TORCOROMA-2,8,False,False,True,True,False,False,True,10750.0
+TORCOROMA-3,10,False,False,True,True,False,False,True,9012.0
+TOTUMAL-5,5,False,False,False,False,False,False,True,8970.0
+TRIGOS ESTE-1,12,False,True,False,True,True,True,False,3880.0
+TRIGOS-1,5,False,False,False,False,False,False,False,8330.0
+TRONOS-1,17,False,True,True,True,True,True,True,5940.0
+VIJAGUAL-1,13,False,False,False,False,False,False,False,8006.0
+VILLAMIZAR-1,1,False,False,False,False,False,False,False,1229.0
+VILLAMIZAR-3,1,False,False,False,False,False,False,False,1211.0
+VMM,2,False,False,False,False,True,True,False,9897.5
+YANACUE-1,1,False,False,False,False,False,False,False,5194.0
+YANACUE-12,1,False,False,False,False,False,False,False,1157.5
+YANACUE-2,1,False,False,False,False,False,False,False,3716.0
+YANACUE-5,1,False,False,False,False,False,False,False,967.0
+YARIGUI-1,8,False,False,False,False,False,False,True,10800.0
+YARIGUI-108,2,False,False,False,False,False,False,True,1159.625
+YARIGUI-2,2,False,False,False,False,False,False,False,7530.0
+YARIGUI-27D,5,False,True,False,False,False,False,False,8790.0
+YARIGUI-32D,2,False,False,True,False,False,False,False,8370.0
+YARIGUI-33D,3,False,False,False,False,False,False,False,8264.0
+YARIGUI-40,2,False,False,True,False,False,False,False,5806.0
+YARIGUI-48D,8,False,True,True,True,True,False,True,8594.0
+YARIGUI-50D,9,False,True,True,False,True,False,True,9004.0
+YARIGUI-51,14,False,True,True,False,True,False,True,8240.0
+YARIGUI-539,3,False,True,False,False,True,True,False,8528.75
+YARIGUI-548,1,False,True,False,False,False,False,False,8528.75
+YARIGUI-549,2,False,True,False,False,True,True,False,8528.75
+YARIGUI-550,2,False,True,True,False,True,True,True,8028.0
+YARIGUI-59D,6,False,True,True,False,True,False,True,8270.0
+YARIGUI-69,7,False,True,True,False,True,True,True,8724.0
+YARIGUI-76,1,False,False,False,False,False,False,True,8843.5
+YARIGUI-97,3,False,True,True,True,True,True,True,6567.5
+YARIGUI-98,1,False,True,False,True,True,False,True,8221.5
+ZOE-1,11,True,True,True,True,True,True,True,10925.0
